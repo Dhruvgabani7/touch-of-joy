@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Outfit', 'Inter', system-ui, sans-serif;
+  
+  --color-rose-gold: #b76e79;
+  --color-rose-gold-light: #e0bfb8;
+  --color-blush-pink: #f4c2c2;
+  --color-cream-white: #fdfbf7;
+  --color-soft-beige: #f5f5dc;
+  --color-lavender: #e6e6fa;
+  --color-luxury-dark: #1a1a1a;
+  
+  --color-primary: var(--color-rose-gold);
+  --color-primary-light: var(--color-rose-gold-light);
+  --color-secondary: var(--color-blush-pink);
+  --color-background: var(--color-cream-white);
+  --color-surface: #ffffff;
+  --color-text: #333333;
+  --color-text-light: #666666;
+}
+
+@layer base {
+  :root {
+    --bg-color: var(--color-cream-white);
+    --text-color: #333333;
+    --surface-color: #ffffff;
+  }
+  
+  .dark {
+    --bg-color: var(--color-luxury-dark);
+    --text-color: #fdfbf7;
+    --surface-color: #2a2a2a;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl rounded-2xl;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-white rounded-full font-medium tracking-wide shadow-lg hover:opacity-90 transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-transparent border-2 border-primary text-primary dark:text-primary-light rounded-full font-medium tracking-wide transition-all duration-300 hover:bg-primary hover:text-white;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.gradient-text {
+  background: linear-gradient(45deg, var(--color-rose-gold), var(--color-lavender));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
