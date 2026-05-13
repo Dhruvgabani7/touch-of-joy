@@ -2,6 +2,10 @@
 
 A complete production-ready full-stack website for a luxury ladies' beauty parlor, featuring AI integrations, elegant animations, and a secure admin dashboard.
 
+## Live Links
+- **Frontend:** https://touch-of-n8l4i4yf2-dhruvgabani7s-projects.vercel.app
+- **Backend API:** https://touch-of-joy-backend.onrender.com
+
 ## Tech Stack
 - **Frontend:** React, Vite, Tailwind CSS v4, Framer Motion, React Hook Form, Zod
 - **Backend:** Node.js, Express.js, MongoDB (Mongoose), JWT Auth
@@ -11,24 +15,24 @@ A complete production-ready full-stack website for a luxury ladies' beauty parlo
 
 ### 1. Prerequisites
 - Node.js (v18+)
-- MongoDB (Local or Atlas URI)
+- MongoDB Atlas account (for cloud DB)
 
 ### 2. Backend Setup
 ```bash
 cd backend
 npm install
 ```
-Create a `.env` file in the `backend` directory based on `.env.example`:
+Create a `.env` file based on `.env.example`:
 ```env
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/touchofjoy
+MONGO_URI=mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
 JWT_SECRET=your_super_secret_key
-OPENAI_API_KEY=your_openai_key # Optional for real AI
+CLIENT_URL=https://your-vercel-frontend.vercel.app
 ```
 
-Start the backend server:
+Start the backend:
 ```bash
-npm run dev # or node server.js
+npm run dev
 ```
 
 ### 3. Frontend Setup
@@ -36,16 +40,42 @@ npm run dev # or node server.js
 cd frontend
 npm install
 ```
-Start the frontend development server:
+Create a `.env` file based on `.env.example`:
+```env
+VITE_API_URL=https://your-render-backend.onrender.com
+```
+For local development, use:
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Start the frontend:
 ```bash
 npm run dev
 ```
 
-## Features
-- **AI Beauty Advisor:** Chatbot that provides personalized recommendations based on skin and hair types.
-- **Admin Dashboard:** Secure portal to view appointment bookings and contact messages (Default Login: `admin` / `password123`).
-- **Luxury UI:** Built with Framer motion, implementing glassmorphism, smooth scrolling, and custom cursors.
+## Architecture
+```
+Frontend (Vercel) ↔ Backend (Render) ↔ MongoDB Atlas
+```
 
-## Deployment
-- **Frontend:** Ready to be deployed on Vercel. Ensure environment variables (`VITE_API_URL`) are set.
-- **Backend:** Ready to be deployed on Render or Railway. Set `MONGO_URI` and `JWT_SECRET`.
+## Features
+- **AI Beauty Advisor:** Chatbot with personalized recommendations
+- **Admin Dashboard:** Secure portal (Default: `admin` / `password123`)
+- **Luxury UI:** Glassmorphism, smooth scrolling, custom cursors
+- **Production CORS:** Secure origin whitelisting
+
+## Environment Variables
+
+### Backend (set on Render)
+| Variable | Description |
+|---|---|
+| `MONGO_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Secret key for JWT tokens |
+| `CLIENT_URL` | Vercel frontend URL |
+| `PORT` | Server port (default: 5000) |
+
+### Frontend (set on Vercel)
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Render backend URL |

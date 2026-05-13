@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Menu, X, Moon, Sun, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Moon, Sun, Sparkles, Heart } from 'lucide-react';
 
 const Navbar = ({ theme, toggleTheme }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,12 +9,14 @@ const Navbar = ({ theme, toggleTheme }) => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -26,93 +28,125 @@ const Navbar = ({ theme, toggleTheme }) => {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
+      className={`fixed w-full z-50 transition-all duration-500 ${
+        scrolled
+          ? 'py-3 bg-white/80 dark:bg-[#1a1015]/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(236,72,153,0.08)] border-b border-pink-100/50 dark:border-pink-900/20'
+          : 'py-5 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <Sparkles className="w-6 h-6 text-primary group-hover:rotate-12 transition-transform duration-300" />
-            <span className="font-heading text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-lavender">
-              Touch Of Joy
-            </span>
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center shadow-md group-hover:shadow-pink-300/40 transition-shadow duration-300">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-heading text-xl font-bold tracking-tight gradient-text leading-tight">
+                Touch Of Joy
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-pink-400 font-medium -mt-0.5">
+                Beauty Studio
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`text-sm uppercase tracking-widest font-medium transition-colors hover:text-primary ${
-                  location.pathname === link.path ? 'text-primary' : 'text-text-light dark:text-gray-300'
-                }`}
+                className="relative px-4 py-2 text-sm font-medium transition-colors group"
               >
-                {link.name}
+                <span className={`${
+                  location.pathname === link.path 
+                    ? 'text-pink-500 dark:text-pink-400' 
+                    : 'text-gray-600 dark:text-gray-300 group-hover:text-pink-500 dark:group-hover:text-pink-400'
+                }`}>
+                  {link.name}
+                </span>
                 {location.pathname === link.path && (
                   <motion.div
-                    layoutId="underline"
-                    className="h-0.5 bg-primary mt-1"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.3 }}
+                    layoutId="nav-indicator"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-pink-500"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
               </Link>
             ))}
+          </div>
 
-            <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-              {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+          {/* Right side */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-pink-50 dark:bg-pink-900/20 text-pink-500 dark:text-pink-400 hover:bg-pink-100 dark:hover:bg-pink-900/40 transition-colors"
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
             
-            <Link to="/contact" className="btn-primary py-2 px-5 text-sm">
+            <Link to="/contact" className="btn-primary !py-2.5 !px-5 !text-xs">
+              <Heart className="w-3.5 h-3.5" />
               Book Now
             </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center gap-4">
-            <button onClick={toggleTheme} className="p-2">
-              {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+          {/* Mobile Controls */}
+          <div className="md:hidden flex items-center gap-2">
+            <button onClick={toggleTheme} className="w-9 h-9 rounded-full flex items-center justify-center bg-pink-50 dark:bg-pink-900/20 text-pink-500">
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
-            <button onClick={() => setIsOpen(!isOpen)} className="p-2">
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-pink-50 dark:bg-pink-900/20 text-pink-500"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Nav */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-[#1a1a1a] shadow-lg border-t dark:border-gray-800"
-        >
-          <div className="px-4 pt-2 pb-6 space-y-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                onClick={() => setIsOpen(false)}
-                className={`block px-3 py-4 text-base font-medium border-b dark:border-gray-800 ${
-                  location.pathname === link.path ? 'text-primary' : 'text-text-light dark:text-gray-300'
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <div className="mt-6 px-3">
-              <Link to="/contact" onClick={() => setIsOpen(false)} className="btn-primary w-full block text-center">
-                Book Appointment
-              </Link>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="md:hidden overflow-hidden bg-white/95 dark:bg-[#1a1015]/95 backdrop-blur-xl border-t border-pink-100/50 dark:border-pink-900/20"
+          >
+            <div className="px-4 py-4 space-y-1">
+              {navLinks.map((link, i) => (
+                <motion.div
+                  key={link.name}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                >
+                  <Link
+                    to={link.path}
+                    className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                      location.pathname === link.path
+                        ? 'bg-pink-50 dark:bg-pink-900/20 text-pink-500'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-pink-50/50 dark:hover:bg-pink-900/10'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
+              ))}
+              <div className="pt-3 px-4">
+                <Link to="/contact" className="btn-primary w-full !text-xs">
+                  <Heart className="w-3.5 h-3.5" />
+                  Book Appointment
+                </Link>
+              </div>
             </div>
-          </div>
-        </motion.div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

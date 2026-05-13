@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { Users, Calendar, MessageSquare, LogOut, Loader2, Trash2 } from 'lucide-react';
@@ -16,7 +16,7 @@ const Admin = () => {
   const [contacts, setContacts] = useState([]);
   const [isFetching, setIsFetching] = useState(false);
 
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 
   useEffect(() => {
     if (token) {
@@ -31,12 +31,12 @@ const Admin = () => {
     try {
       // Create default admin if it doesn't exist just for testing
       try {
-        await axios.post(`${apiUrl}/admin/setup`);
+        await api.post('/api/admin/setup');
       } catch (e) {
         // Ignore if already exists
       }
 
-      const res = await axios.post(`${apiUrl}/admin/login`, { username, password });
+      const res = await api.post('/api/admin/login', { username, password });
       if (res.data.success) {
         setToken(res.data.token);
         localStorage.setItem('adminToken', res.data.token);
@@ -59,12 +59,11 @@ const Admin = () => {
   const fetchData = async () => {
     setIsFetching(true);
     try {
-      const config = { headers: { Authorization: `Bearer ${token}` } };
       if (activeTab === 'appointments') {
-        const res = await axios.get(`${apiUrl}/appointments`, config);
+        const res = await api.get('/api/appointments');
         setAppointments(res.data.data);
       } else {
-        const res = await axios.get(`${apiUrl}/contact`, config);
+        const res = await api.get('/api/contact');
         setContacts(res.data.data);
       }
     } catch (error) {

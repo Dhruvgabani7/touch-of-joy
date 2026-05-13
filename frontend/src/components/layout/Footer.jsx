@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, MapPin, Phone, Mail } from 'lucide-react';
+import { Sparkles, MapPin, Phone, Mail, Heart } from 'lucide-react';
 
 const Instagram = ({className}) => <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>;
 const Facebook = ({className}) => <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>;
@@ -7,42 +7,64 @@ const Twitter = ({className}) => <svg className={className} xmlns="http://www.w3
 
 const Footer = () => {
   return (
-    <footer className="bg-white dark:bg-[#151515] border-t border-gray-100 dark:border-gray-800 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden" style={{ background: 'var(--bg-secondary)' }}>
+      {/* Top decorative border */}
+      <div className="h-1 bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           
           {/* Brand */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2 group inline-flex">
-              <Sparkles className="w-6 h-6 text-primary" />
-              <span className="font-heading text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-lavender">
-                Touch Of Joy
-              </span>
+            <Link to="/" className="inline-flex items-center gap-2.5 group">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-heading text-xl font-bold tracking-tight gradient-text leading-tight">
+                  Touch Of Joy
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-pink-400 font-medium -mt-0.5">
+                  Beauty Studio
+                </span>
+              </div>
             </Link>
-            <p className="text-text-light dark:text-gray-400 text-sm leading-relaxed mt-4">
-              Experience the ultimate luxury in beauty and wellness. Our expert team is dedicated to bringing out your natural radiance with personalized care.
+            <p className="text-sm leading-relaxed mt-4" style={{ color: 'var(--text-light)' }}>
+              Experience the ultimate luxury in beauty and wellness. Our expert team is dedicated to bringing out your natural radiance.
             </p>
-            <div className="flex gap-4 pt-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-primary hover:text-white transition-colors">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-primary hover:text-white transition-colors">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-primary hover:text-white transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
+            <div className="flex gap-3 pt-2">
+              {[
+                { icon: <Instagram className="w-4 h-4" />, label: 'Instagram' },
+                { icon: <Facebook className="w-4 h-4" />, label: 'Facebook' },
+                { icon: <Twitter className="w-4 h-4" />, label: 'Twitter' },
+              ].map((social, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  aria-label={social.label}
+                  className="w-10 h-10 rounded-xl bg-white dark:bg-white/10 flex items-center justify-center text-pink-400 hover:bg-gradient-to-br hover:from-pink-400 hover:to-purple-400 hover:text-white shadow-sm hover:shadow-md transition-all duration-300"
+                >
+                  {social.icon}
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-heading font-semibold text-lg mb-6">Quick Links</h3>
+            <h3 className="font-heading font-bold text-base mb-5">Quick Links</h3>
             <ul className="space-y-3">
-              {['Home', 'About Us', 'Services', 'Gallery', 'Testimonials', 'Contact'].map((item) => (
-                <li key={item}>
-                  <Link to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="text-text-light dark:text-gray-400 hover:text-primary transition-colors text-sm">
-                    {item}
+              {[
+                { name: 'Home', path: '/' },
+                { name: 'Services', path: '/services' },
+                { name: 'Gallery', path: '/gallery' },
+                { name: 'Testimonials', path: '/testimonials' },
+                { name: 'Contact', path: '/contact' },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link to={item.path} className="text-sm hover:text-pink-500 transition-colors flex items-center gap-2 group" style={{ color: 'var(--text-light)' }}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-300 group-hover:bg-pink-500 transition-colors" />
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -51,11 +73,12 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="font-heading font-semibold text-lg mb-6">Our Services</h3>
+            <h3 className="font-heading font-bold text-base mb-5">Our Services</h3>
             <ul className="space-y-3">
-              {['Hair Styling', 'Bridal Makeup', 'Skincare Treatments', 'Spa & Relaxation', 'Nail Art & Care', 'AI Beauty Advisor'].map((item) => (
+              {['Hair Styling', 'Bridal Makeup', 'Skincare & Facials', 'Spa & Relaxation', 'Nail Art', 'AI Beauty Advisor'].map((item) => (
                 <li key={item}>
-                  <Link to="/services" className="text-text-light dark:text-gray-400 hover:text-primary transition-colors text-sm">
+                  <Link to="/services" className="text-sm hover:text-pink-500 transition-colors flex items-center gap-2 group" style={{ color: 'var(--text-light)' }}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-300 group-hover:bg-pink-500 transition-colors" />
                     {item}
                   </Link>
                 </li>
@@ -65,32 +88,38 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h3 className="font-heading font-semibold text-lg mb-6">Contact Us</h3>
+            <h3 className="font-heading font-bold text-base mb-5">Contact Us</h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-sm text-text-light dark:text-gray-400">
-                <MapPin className="w-5 h-5 text-primary shrink-0" />
-                <span>123 Luxury Avenue, Beverly Hills,<br/>CA 90210</span>
+              <li className="flex items-start gap-3 text-sm" style={{ color: 'var(--text-light)' }}>
+                <div className="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/20 flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4 text-pink-500" />
+                </div>
+                <span>123 Luxury Avenue,<br/>Beverly Hills, CA 90210</span>
               </li>
-              <li className="flex items-center gap-3 text-sm text-text-light dark:text-gray-400">
-                <Phone className="w-5 h-5 text-primary shrink-0" />
+              <li className="flex items-center gap-3 text-sm" style={{ color: 'var(--text-light)' }}>
+                <div className="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/20 flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4 text-pink-500" />
+                </div>
                 <span>+1 (555) 123-4567</span>
               </li>
-              <li className="flex items-center gap-3 text-sm text-text-light dark:text-gray-400">
-                <Mail className="w-5 h-5 text-primary shrink-0" />
+              <li className="flex items-center gap-3 text-sm" style={{ color: 'var(--text-light)' }}>
+                <div className="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/20 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4 text-pink-500" />
+                </div>
                 <span>hello@touchofjoy.com</span>
               </li>
             </ul>
           </div>
-
         </div>
         
-        <div className="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-text-light dark:text-gray-500">
-            &copy; {new Date().getFullYear()} Touch Of Joy. All rights reserved.
+        {/* Bottom Bar */}
+        <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderColor: 'var(--border-color)' }}>
+          <p className="text-sm flex items-center gap-1.5" style={{ color: 'var(--text-light)' }}>
+            &copy; {new Date().getFullYear()} Touch Of Joy. Made with <Heart className="w-3.5 h-3.5 text-pink-500 fill-pink-500" /> in Beverly Hills.
           </p>
-          <div className="flex gap-6 text-sm text-text-light dark:text-gray-500">
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
+          <div className="flex gap-6 text-sm" style={{ color: 'var(--text-light)' }}>
+            <a href="#" className="hover:text-pink-500 transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-pink-500 transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>
